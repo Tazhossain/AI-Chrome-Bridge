@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bridge live test</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; max-width: 760px; }
+    section { margin: 18px 0; }
+    #locked { user-select: none; -webkit-user-select: none; padding: 8px; background: #fde68a; }
+    #coverWrap { position: relative; display: inline-block; }
+    #cover { position: absolute; inset: 0; background: rgba(0, 0, 0, .35); }
+    .drop { display: inline-block; width: 140px; height: 50px; border: 2px dashed #888; margin-left: 12px; vertical-align: middle; }
+    #drag { display: inline-block; padding: 8px 12px; background: #bfdbfe; cursor: grab; }
+  </style>
+</head>
+<body>
+  <h1>Bridge live test</h1>
+
+  <section>
+    <button id="inc" onclick="document.getElementById('count').textContent = 'Count: ' + (++window.n)">Increment</button>
+    <span id="count">Count: 0</span>
+  </section>
+
+  <section>
+    <form id="form" onsubmit="event.preventDefault(); document.getElementById('out').textContent = 'Submitted ' + this.name.value + ' / ' + this.color.value + ' / ' + this.agree.checked;">
+      <label>Name <input name="name" id="name"></label>
+      <label>Password <input type="password" name="password" id="pw" autocomplete="current-password"></label>
+      <label>Color
+        <select name="color" id="color"><option value="r">Red</option><option value="g">Green</option><option value="b">Blue</option></select>
+      </label>
+      <label><input type="checkbox" name="agree" id="agree"> Agree</label>
+      <button type="submit">Send form</button>
+    </form>
+    <div id="out"></div>
+  </section>
+
+  <section>
+    <button id="alertBtn" onclick="alert('Hello from the test page'); document.getElementById('dialogOut').textContent = 'alert closed'">Show alert</button>
+    <button id="confirmBtn" onclick="document.getElementById('dialogOut').textContent = 'confirmed: ' + confirm('Proceed?')">Show confirm</button>
+    <span id="dialogOut"></span>
+  </section>
+
+  <section>
+    <label>Attach <input type="file" id="file" multiple onchange="document.getElementById('fileOut').textContent = Array.from(this.files, f => f.name).join(', ')"></label>
+    <span id="fileOut"></span>
+  </section>
+
+  <section>
+    <span id="drag" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', 'card-7')">Drag me</span>
+    <span class="drop" id="drop" ondragover="event.preventDefault()" ondrop="event.preventDefault(); this.textContent = 'Dropped ' + event.dataTransfer.getData('text/plain')"></span>
+  </section>
+
+  <section>
+    <div id="locked" oncopy="return false" oncontextmenu="return false" onselectstart="return false">This text cannot be copied or right-clicked.</div>
+  </section>
+
+  <section>
+    <span id="coverWrap"><button id="covered" onclick="document.getElementById('coverOut').textContent = 'covered clicked'">Hidden button</button><span id="cover"></span></span>
+    <span id="coverOut"></span>
+  </section>
+
+  <section>
+    <a id="dl" href="/download.txt" download>Download file</a>
+  </section>
+
+  <section>
+    <iframe id="frame" title="inner" style="width: 360px; height: 80px" srcdoc="<button onclick=&quot;this.textContent='Inner clicked'&quot;>Inner button</button>"></iframe>
+  </section>
+
+  <script>
+    window.n = 0;
+    localStorage.setItem("theme", "dark");
+    localStorage.setItem("auth_token", "tok-live-123456");
+    document.cookie = "aib_test=cookie-value-987; path=/";
+    console.log("live page ready");
+    console.error("expected test error");
+    fetch("/api/data").then((r) => r.json()).then((d) => { window.apiData = d; });
+    fetch("/api/missing").catch(() => {});
+  </script>
+</body>
+</html>

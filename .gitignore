@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.backup/
+aib_screenshots/
+.claude/settings.local.json
+.env
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

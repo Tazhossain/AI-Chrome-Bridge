@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "AI Chrome Bridge",
+  "version": "1.0",
+  "description": "Lets local AI agents inspect and drive Chrome through a secure localhost bridge. Developed by Taz.",
+  "homepage_url": "https://github.com/Tazhossain/AI-Chrome-Bridge",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "alarms",
+    "debugger",
+    "storage",
+    "userScripts",
+    "webRequest",
+    "webNavigation",
+    "cookies",
+    "notifications",
+    "downloads",
+    "tabGroups"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Chrome Bridge",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
